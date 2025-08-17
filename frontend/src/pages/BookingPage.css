@@ -1,0 +1,242 @@
+.booking-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+/* Progress Indicator */
+.progress-indicator {
+  margin-bottom: 3rem;
+  background: white;
+  border-radius: 0.75rem;
+  padding: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.steps-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+
+.step-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.125rem;
+  transition: all 0.3s ease;
+  margin-bottom: 0.75rem;
+}
+
+.step-circle.pending {
+  background: #e5e7eb;
+  color: #6b7280;
+  border: 2px solid #e5e7eb;
+}
+
+.step-circle.active {
+  background: #3b82f6;
+  color: white;
+  border: 2px solid #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+.step-circle.completed {
+  background: #10b981;
+  color: white;
+  border: 2px solid #10b981;
+}
+
+.step-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.step-label.active {
+  color: #374151;
+  font-weight: 600;
+}
+
+.step-connector {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: #e5e7eb;
+  z-index: -1;
+  transition: all 0.3s ease;
+}
+
+.step-connector.completed {
+  background: #10b981;
+}
+
+/* Step Content */
+.step-content {
+  margin-bottom: 2rem;
+}
+
+/* Navigation */
+.booking-navigation {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  bottom: 1rem;
+  z-index: 10;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.nav-info {
+  text-align: center;
+}
+
+.step-progress {
+  color: #6b7280;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .progress-indicator {
+    padding: 1.5rem 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .steps-container {
+    gap: 1rem;
+  }
+  
+  .step-circle {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .step-label {
+    font-size: 0.75rem;
+  }
+  
+  .step-connector {
+    top: 20px;
+  }
+  
+  .nav-container {
+    padding: 1rem;
+    gap: 1rem;
+  }
+  
+  .nav-container .btn {
+    flex: 1;
+    max-width: 120px;
+  }
+  
+  .nav-info {
+    flex: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .steps-container {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .step-connector {
+    display: none;
+  }
+  
+  .step-indicator {
+    flex-direction: row;
+    gap: 0.75rem;
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0.75rem;
+    background: #f9fafb;
+    border-radius: 0.5rem;
+  }
+  
+  .step-circle {
+    margin-bottom: 0;
+  }
+  
+  .step-label {
+    text-align: left;
+  }
+}
+
+/* Animations */
+.step-circle {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.step-circle.active {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.1);
+  }
+}
+
+.booking-navigation {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Focus states */
+.nav-container .btn:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.nav-container .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nav-container .btn:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
